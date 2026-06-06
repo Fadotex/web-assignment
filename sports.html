@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SRC Sports Academy - Enhancing University Sports Excellence">
+    <title>SRC Sports Academy - Home</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">SRC Sports Academy</div>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="book.html" class="cta-button">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-extras">
+                    <input type="text" id="search-input" class="search-bar" placeholder="Search...">
+                    <div class="social-icons">
+                        <a href="#" title="Facebook" aria-label="Facebook">f</a>
+                        <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+                        <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
+                        <a href="#" title="YouTube" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="images/hero-video.mp4" type="video/mp4">
+                <!-- Add hero-video.mp4 to images/ folder for video background -->
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1>Welcome to SRC Sports Academy</h1>
+                <p>Elevating Excellence, Building Champions</p>
+                <a href="book.html" class="btn btn-hero">Book Now</a>
+            </div>
+        </section>
+
+        <section class="sports-showcase">
+            <h2>Our Sports Programs</h2>
+            <div class="sports-grid">
+                <article class="sport-card">
+                    <img src="images/football.jpg" alt="Football - Team sport emphasizing strategy and athleticism">
+                    <h3>Football</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/rugby.jpg" alt="Rugby - Contact sport combining strength and skill">
+                    <h3>Rugby</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/ballet.jpg" alt="Ballet - Classical dance emphasizing grace and precision">
+                    <h3>Ballet</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/table-tennis.jpg" alt="Table Tennis - Fast-paced racquet sport">
+                    <h3>Table Tennis</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/handball.jpg" alt="Handball - Team sport combining football and basketball elements">
+                    <h3>Handball</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/gymnastics.jpg" alt="Gymnastics - Sport of precision, strength, and artistic expression">
+                    <h3>Gymnastics</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/wrestling.jpg" alt="Wrestling - Individual combat sport">
+                    <h3>Wrestling</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/taekwondo.jpg" alt="Taekwondo - Korean martial art focusing on kicking techniques">
+                    <h3>Taekwondo</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/judo.jpg" alt="Judo - Japanese martial art emphasizing grappling techniques">
+                    <h3>Judo</h3>
+                </article>
+                <article class="sport-card">
+                    <img src="images/volleyball.jpg" alt="Volleyball - Team sport played with net and ball">
+                    <h3>Volleyball</h3>
+                </article>
+            </div>
+        </section>
+
+        <section class="stats-strip">
+            <div class="stat-box">
+                <h3>10</h3>
+                <p>Sports Programs</p>
+            </div>
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Active Students</p>
+            </div>
+            <div class="stat-box">
+                <h3>20</h3>
+                <p>Expert Coaches</p>
+            </div>
+            <div class="stat-box">
+                <h3>100%</h3>
+                <p>Community Driven</p>
+            </div>
+        </section>
+
+        <section class="video-section">
+            <h2>Featured: International Sports Excellence</h2>
+            <div class="youtube-container">
+                <iframe width="100%" height="500" src="https://www.youtube.com/embed/qvJeATprhrw" title="Olympic Sports Highlights" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </section>
+
+        <section class="captcha-section">
+            <h2>Verify You're Human</h2>
+            <div class="captcha-container">
+                <p id="captcha-question">What is 3 + 4?</p>
+                <input type="text" id="captcha-answer" placeholder="Enter your answer" aria-label="CAPTCHA answer">
+                <button type="button" id="captcha-verify" class="btn btn-secondary">Verify</button>
+                <span id="captcha-message"></span>
+            </div>
+        </section>
+
+        <section class="newsletter-section">
+            <h2>Stay Updated</h2>
+            <p>Subscribe to our newsletter for latest news, events, and training schedules</p>
+            <form id="newsletter-form" class="newsletter-form">
+                <input type="email" id="newsletter-email" placeholder="Enter your email address" required aria-label="Newsletter email">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="newsletter-subscribe" required aria-label="I agree to subscribe">
+                    I agree to subscribe to the SRC Sports Academy newsletter
+                </label>
+                <button type="submit" class="btn btn-primary" id="newsletter-submit" disabled>Subscribe</button>
+            </form>
+            <div id="newsletter-message"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>SRC Sports Academy</h4>
+                <p>Championing excellence in sports and community development</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="events.html">Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="book.html">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SRC Sports Academy, Pentecost University. All rights reserved.</p>
+            <p id="visitor-count">Visitors: 0</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

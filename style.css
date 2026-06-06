@@ -1,0 +1,26 @@
+SRC SPORTS ACADEMY WEBSITE
+==========================
+Student: Porjah Francis Adotey | ID: PUIT/24210109
+
+FOLDER STRUCTURE (required — do not move files):
+  index.html, about.html, sports.html, etc.  ← all HTML in root
+  css/style.css                               ← external stylesheet
+  js/main.js                                  ← external JavaScript
+  images/                                     ← all images go here
+
+IMAGES NEEDED (add these to the images/ folder):
+  football.jpg, rugby.jpg, ballet.jpg, table-tennis.jpg,
+  handball.jpg, gymnastics.jpg, wrestling.jpg, taekwondo.jpg,
+  judo.jpg, volleyball.jpg, hero-video.mp4
+
+  Placeholder SVGs are included. Replace with real images from:
+  → https://commons.wikimedia.org
+  → https://pexels.com
+
+WHY IT FAILED BEFORE:
+  The original ZIP had styles.css and main.js in the root folder.
+  The HTML files expected css/style.css and js/main.js in subfolders.
+  This has been corrected in this version.
+
+TO RUN:
+  Open with VS Code Live Server — right-click index.html → Open with Live Server

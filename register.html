@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="New Sports at SRC Academy - Wrestling, Taekwondo, Judo, Volleyball">
+    <title>New Sports - SRC Sports Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">SRC Sports Academy</div>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="book.html" class="cta-button">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-extras">
+                    <input type="text" id="search-input" class="search-bar" placeholder="Search...">
+                    <div class="social-icons">
+                        <a href="#" title="Facebook" aria-label="Facebook">f</a>
+                        <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+                        <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
+                        <a href="#" title="YouTube" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero sports-hero">
+            <div class="page-hero-overlay">
+                <h1>New Sports at SRC Academy</h1>
+                <p>Expanding Our Program - Four Exciting New Disciplines</p>
+            </div>
+        </section>
+
+        <section class="featured-sports">
+            <article class="sport-feature-card">
+                <img src="images/wrestling.jpg" alt="Wrestling - Individual combat sport featuring grappling techniques">
+                <div class="sport-feature-content">
+                    <h2>Wrestling</h2>
+                    <p>Wrestling is one of the oldest organized sports, combining strength, technique, and strategy. Our wrestling program focuses on developing proper technique, building physical conditioning, and fostering competitive spirit in a safe environment.</p>
+                    <button class="learn-more-btn" data-sport="wrestling" aria-expanded="false">Learn More ▼</button>
+                    <div id="wrestling-description" class="extended-description" style="display: none;">
+                        <p><strong>Program Benefits:</strong></p>
+                        <ul>
+                            <li>Builds exceptional strength and endurance</li>
+                            <li>Teaches discipline and mental toughness</li>
+                            <li>Develops leadership and teamwork skills</li>
+                            <li>Provides pathways to collegiate and professional competition</li>
+                            <li>Improves overall body control and coordination</li>
+                        </ul>
+                        <p><strong>Training Schedule:</strong> Monday & Wednesday 5-7 PM, Saturday 10 AM-12 PM</p>
+                        <p><strong>Coaches:</strong> Coach Yaa Asante & Assistant Coach Emmanuel</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="sport-feature-card">
+                <img src="images/taekwondo.jpg" alt="Taekwondo - Korean martial art emphasizing high kicks and fast movements">
+                <div class="sport-feature-content">
+                    <h2>Taekwondo</h2>
+                    <p>Taekwondo is a Korean martial art renowned for its fast, high kicks and technical precision. Our academy offers training for all skill levels, from white belt beginners to advanced practitioners seeking competitive experience.</p>
+                    <button class="learn-more-btn" data-sport="taekwondo" aria-expanded="false">Learn More ▼</button>
+                    <div id="taekwondo-description" class="extended-description" style="display: none;">
+                        <p><strong>Program Benefits:</strong></p>
+                        <ul>
+                            <li>Improves flexibility, balance, and coordination</li>
+                            <li>Develops self-defense capabilities</li>
+                            <li>Builds confidence and mental discipline</li>
+                            <li>Olympic sport with international competition opportunities</li>
+                            <li>Emphasis on respect, integrity, and perseverance</li>
+                        </ul>
+                        <p><strong>Training Schedule:</strong> Tuesday & Thursday 4-6 PM, Saturday 2-4 PM</p>
+                        <p><strong>Coaches:</strong> Coach Robert Kwame (4th Dan Black Belt)</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="sport-feature-card">
+                <img src="images/judo.jpg" alt="Judo - Japanese martial art focused on throwing and grappling techniques">
+                <div class="sport-feature-content">
+                    <h2>Judo</h2>
+                    <p>Judo, meaning "the way of gentleness," is a Japanese martial art that emphasizes throwing, grappling, and ground techniques. It teaches that skill and technique can overcome size and strength.</p>
+                    <button class="learn-more-btn" data-sport="judo" aria-expanded="false">Learn More ▼</button>
+                    <div id="judo-description" class="extended-description" style="display: none;">
+                        <p><strong>Program Benefits:</strong></p>
+                        <ul>
+                            <li>Develops effective throwing and grappling techniques</li>
+                            <li>Builds practical self-defense skills</li>
+                            <li>Improves flexibility and cardiovascular fitness</li>
+                            <li>Olympic sport with competitive pathways</li>
+                            <li>Teaches mutual benefit and welfare principles</li>
+                        </ul>
+                        <p><strong>Training Schedule:</strong> Monday & Wednesday 6-8 PM, Sunday 3-5 PM</p>
+                        <p><strong>Coaches:</strong> Coach Robert Kwame & Coach Patricia Mensah</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="sport-feature-card">
+                <img src="images/volleyball.jpg" alt="Volleyball - Team sport played with net and ball involving spiking and blocking">
+                <div class="sport-feature-content">
+                    <h2>Volleyball</h2>
+                    <p>Volleyball is a dynamic team sport emphasizing communication, coordination, and athletic skill. Our programs accommodate recreational players and competitive teams seeking to develop championship-level performance.</p>
+                    <button class="learn-more-btn" data-sport="volleyball" aria-expanded="false">Learn More ▼</button>
+                    <div id="volleyball-description" class="extended-description" style="display: none;">
+                        <p><strong>Program Benefits:</strong></p>
+                        <ul>
+                            <li>Develops teamwork and communication</li>
+                            <li>Builds agility, speed, and vertical jumping ability</li>
+                            <li>Improves hand-eye coordination</li>
+                            <li>Provides competitive team experience</li>
+                            <li>Enhances cardiovascular fitness and endurance</li>
+                        </ul>
+                        <p><strong>Training Schedule:</strong> Tuesday, Thursday & Saturday 5-7 PM</p>
+                        <p><strong>Coaches:</strong> Coach David Boateng & Assistant Coach Akosua</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="qa-section">
+            <h2>Community Questions & Answers</h2>
+            <p>Have questions about our new sports programs? Ask our community!</p>
+            
+            <form id="qa-form" class="qa-form">
+                <div class="form-group">
+                    <label for="qa-name">Your Name</label>
+                    <input type="text" id="qa-name" name="qa-name" placeholder="Enter your name" required aria-label="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="qa-question">Your Question</label>
+                    <textarea id="qa-question" name="qa-question" placeholder="Ask a question about our sports programs" rows="4" required aria-label="Your question"></textarea>
+                </div>
+                <button type="submit" class="btn btn-secondary">Submit Question</button>
+            </form>
+
+            <div id="questions-list" class="questions-list">
+                <h3>Recent Questions</h3>
+                <div class="question-item">
+                    <strong>Kofi asked:</strong>
+                    <p>What is the cost of joining the wrestling program?</p>
+                </div>
+                <div class="question-item">
+                    <strong>Ama asked:</strong>
+                    <p>Do I need prior experience to join Taekwondo classes?</p>
+                </div>
+                <div class="question-item">
+                    <strong>Kwesi asked:</strong>
+                    <p>Are there beginner and advanced levels in the Judo program?</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>SRC Sports Academy</h4>
+                <p>Championing excellence in sports and community development</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="events.html">Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="book.html">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SRC Sports Academy, Pentecost University. All rights reserved.</p>
+            <p id="visitor-count">Visitors: 0</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

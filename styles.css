@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Academy Blog - News, Tips, and Stories from SRC Sports Academy">
+    <title>Blog - SRC Sports Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav aria-label="Main navigation">
+            <div class="nav-container">
+                <div class="logo">SRC Sports Academy</div>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-controls="nav-links">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="book.html" class="cta-button">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-extras">
+                    <input type="text" id="search-input" class="search-bar" placeholder="Search...">
+                    <div class="social-icons">
+                        <a href="#" title="Facebook" aria-label="Facebook">f</a>
+                        <a href="#" title="Instagram" aria-label="Instagram">📷</a>
+                        <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
+                        <a href="#" title="YouTube" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero blog-hero">
+            <div class="page-hero-overlay">
+                <h1>Academy Blog</h1>
+                <p>News, Tips, and Stories from SRC Sports Academy</p>
+            </div>
+        </section>
+
+        <section class="blog-search">
+            <input type="text" id="blog-search" class="blog-search-input" placeholder="Search blog posts by title..." aria-label="Search blog posts">
+        </section>
+
+        <section class="featured-post">
+            <article class="blog-featured">
+                <img src="images/blog-featured.jpg" alt="Featured: Mastering the Fundamentals of Team Sports">
+                <div class="featured-content">
+                    <span class="category-tag featured-tag">Featured Article</span>
+                    <h2>Mastering the Fundamentals: Keys to Athletic Success</h2>
+                    <p>Whether you're just starting your athletic journey or aiming to reach the next level, mastering fundamental techniques is essential. In this comprehensive guide, Coach James Mensah shares insights on how SRC Sports Academy athletes develop championship mindsets through disciplined practice and expert guidance.</p>
+                    <button class="btn btn-primary">Read Full Article</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="blog-grid">
+            <h2>Latest Posts</h2>
+            <div class="blog-cards-container">
+                <article class="blog-card">
+                    <img src="images/blog-nutrition.jpg" alt="Sports Nutrition Guide - Fuel Your Athletic Performance">
+                    <span class="category-tag nutrition-tag">Nutrition</span>
+                    <h3>Sports Nutrition Guide: Fueling Athletic Performance</h3>
+                    <p>Proper nutrition is a cornerstone of athletic excellence. Learn how our nutritionists work with academy members to create personalized meal plans that optimize energy, recovery, and performance.</p>
+                    <button class="btn btn-secondary">Read More</button>
+                </article>
+
+                <article class="blog-card">
+                    <img src="images/blog-recovery.jpg" alt="Recovery Techniques - Bounce Back Strong">
+                    <span class="category-tag wellness-tag">Wellness</span>
+                    <h3>Recovery Techniques Every Athlete Should Know</h3>
+                    <p>Recovery is where progress happens. Discover the latest recovery methods used by elite athletes at SRC Sports Academy, from ice baths to yoga, to ensure you're ready for your next session.</p>
+                    <button class="btn btn-secondary">Read More</button>
+                </article>
+
+                <article class="blog-card">
+                    <img src="images/blog-mentality.jpg" alt="Champion Mentality - Mental Toughness Training">
+                    <span class="category-tag mindset-tag">Mindset</span>
+                    <h3>Building a Champion Mentality: Mental Training Essentials</h3>
+                    <p>Physical training is only half the battle. Explore the mental strategies, visualization techniques, and psychological practices that transform good athletes into champions.</p>
+                    <button class="btn btn-secondary">Read More</button>
+                </article>
+
+                <article class="blog-card">
+                    <img src="images/blog-injuries.jpg" alt="Injury Prevention - Stay Healthy and Strong">
+                    <span class="category-tag health-tag">Health</span>
+                    <h3>Injury Prevention: Staying Healthy and Strong</h3>
+                    <p>Learn evidence-based injury prevention strategies from our team of sports medicine professionals. From warm-up protocols to flexibility routines, discover how to train smart and stay healthy.</p>
+                    <button class="btn btn-secondary">Read More</button>
+                </article>
+
+                <article class="blog-card">
+                    <img src="images/blog-teamwork.jpg" alt="Team Dynamics - Building Championship Teams">
+                    <span class="category-tag sports-tag">Sports</span>
+                    <h3>Team Dynamics: Building Championship Teams</h3>
+                    <p>Individual talent is great, but championship teams are built on communication, trust, and shared goals. Discover how our coaches develop cohesive, high-performing teams across all sports.</p>
+                    <button class="btn btn-secondary">Read More</button>
+                </article>
+
+                <article class="blog-card">
+                    <img src="images/blog-training.jpg" alt="Training Secrets - Advanced Techniques for Peak Performance">
+                    <span class="category-tag training-tag">Training</span>
+                    <h3>Training Secrets: Advanced Techniques for Peak Performance</h3>
+                    <p>Take your training to the next level with advanced conditioning methods, periodization strategies, and sport-specific drills used by world-class coaches at SRC Sports Academy.</p>
+                    <button class="btn btn-secondary">Read More</button>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>SRC Sports Academy</h4>
+                <p>Championing excellence in sports and community development</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="sports.html">Sports</a></li>
+                    <li><a href="events.html">Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>More</h4>
+                <ul>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="register.html">Register</a></li>
+                    <li><a href="book.html">Book Now</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="YouTube">▶</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SRC Sports Academy, Pentecost University. All rights reserved.</p>
+            <p id="visitor-count">Visitors: 0</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

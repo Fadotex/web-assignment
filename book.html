@@ -1,0 +1,351 @@
+// Visitor Counter
+$(document).ready(function() {
+    initVisitorCounter();
+    initHamburgerMenu();
+    initSearch();
+    initCaptcha();
+    initForms();
+    initEventFilters();
+    initLearnMore();
+    initQAForm();
+    initNewsletterForm();
+});
+
+// Initialize Visitor Counter
+function initVisitorCounter() {
+    let visits = localStorage.getItem('visits');
+    visits = visits ? parseInt(visits) + 1 : 1;
+    localStorage.setItem('visits', visits);
+    $('#visitor-count').text('Visitors: ' + visits);
+}
+
+// Hamburger Menu Toggle
+function initHamburgerMenu() {
+    $('#hamburger').click(function() {
+        const isExpanded = $(this).attr('aria-expanded') === 'true';
+        $(this).attr('aria-expanded', !isExpanded);
+        $('#nav-links').toggleClass('open');
+    });
+
+    // Close menu when a link is clicked
+    $('#nav-links a').click(function() {
+        $('#hamburger').attr('aria-expanded', 'false');
+        $('#nav-links').removeClass('open');
+    });
+}
+
+// Search Functionality
+function initSearch() {
+    $('#search-input').on('keyup', function() {
+        const searchTerm = $(this).val().toLowerCase();
+        
+        if (searchTerm.length > 0) {
+            // Search blog cards
+            $('.blog-card').each(function() {
+                const cardText = $(this).text().toLowerCase();
+                if (cardText.includes(searchTerm)) {
+                    $(this).show();
+                } else {
+                    $(this).hide();
+                }
+            });
+
+            // Search in page content
+            $('p, h2, h3').each(function() {
+                const text = $(this).text().toLowerCase();
+                if (text.includes(searchTerm)) {
+                    $(this).show();
+                } else {
+                    if ($(this).closest('.blog-card').length === 0 && 
+                        $(this).closest('form').length === 0 &&
+                        $(this).closest('footer').length === 0) {
+                        // $(this).hide(); // Optional: uncomment to hide paragraphs
+                    }
+                }
+            });
+        } else {
+            // Show all on empty search
+            $('.blog-card').show();
+            $('p, h2, h3').show();
+        }
+    });
+}
+
+// CAPTCHA Validator
+function initCaptcha() {
+    const correctAnswers = {
+        'captcha-question': 7, // 3 + 4 = 7
+        'reg-captcha-answer': 13, // 5 + 8 = 13
+    };
+
+    // Home page CAPTCHA
+    $('#captcha-verify').click(function(e) {
+        e.preventDefault();
+        const answer = parseInt($('#captcha-answer').val());
+        const message = $('#captcha-message');
+
+        if (answer === correctAnswers['captcha-question']) {
+            message.text('✓ Verified!').css('color', '#27AE60');
+            $('#newsletter-submit').prop('disabled', false);
+        } else {
+            message.text('✗ Incorrect answer. Please try again.').css('color', '#E74C3C');
+            $('#newsletter-submit').prop('disabled', true);
+        }
+    });
+
+    // Registration page CAPTCHA
+    validateFormCaptcha('#reg-captcha-answer', correctAnswers['reg-captcha-answer']);
+    validateFormCaptcha('#book-captcha-answer', correctAnswers['reg-captcha-answer']);
+}
+
+function validateFormCaptcha(inputSelector, correctAnswer) {
+    $(inputSelector).on('change', function() {
+        const answer = parseInt($(this).val());
+        if (answer !== correctAnswer) {
+            $(this).css('border-color', '#E74C3C');
+        } else {
+            $(this).css('border-color', '#27AE60');
+        }
+    });
+}
+
+// Form Validation
+function initForms() {
+    // Registration Form
+    $('#registration-form').on('submit', function(e) {
+        e.preventDefault();
+        if (validateForm('registration-form')) {
+            showRegistrationSuccess();
+            $(this).hide();
+        }
+    });
+
+    // Booking Form
+    $('#booking-form').on('submit', function(e) {
+        e.preventDefault();
+        if (validateForm('booking-form')) {
+            showBookingSuccess();
+            $(this).hide();
+        }
+    });
+
+    // Contact Form
+    $('#contact-form').on('submit', function(e) {
+        e.preventDefault();
+        if (validateForm('contact-form')) {
+            showContactSuccess();
+            $(this).hide();
+        }
+    });
+
+    // Newsletter Form
+    $('#newsletter-form').on('submit', function(e) {
+        e.preventDefault();
+        const captchaAnswer = parseInt($('#captcha-answer').val());
+        
+        if (captchaAnswer !== 7) {
+            showMessage('#newsletter-message', 'Please verify the CAPTCHA first.', 'error');
+            return;
+        }
+
+        if ($('#newsletter-subscribe').is(':checked')) {
+            showMessage('#newsletter-message', 'Thank you for subscribing!', 'success');
+            this.reset();
+        } else {
+            showMessage('#newsletter-message', 'Please agree to subscribe.', 'error');
+        }
+    });
+}
+
+function validateForm(formId) {
+    let isValid = true;
+    const form = $('#' + formId);
+
+    form.find('[required]').each(function() {
+        const value = $(this).val().trim();
+        const errorElement = $('#' + $(this).attr('id') + '-error');
+
+        if (!value || ($(this).attr('type') === 'email' && !isValidEmail(value))) {
+            isValid = false;
+            $(this).css('border-color', '#E74C3C');
+            if (errorElement.length) {
+                errorElement.text('This field is required');
+            }
+        } else {
+            $(this).css('border-color', '#27AE60');
+            if (errorElement.length) {
+                errorElement.text('');
+            }
+        }
+    });
+
+    // Validate radio buttons for experience level
+    if ($('input[name="reg-experience"]:checked').length === 0) {
+        isValid = false;
+        $('#reg-experience-error').text('Please select an experience level');
+    }
+
+    // Validate CAPTCHA for registration
+    const captchaInput = form.find('[name$="captcha-answer"]');
+    if (captchaInput.length > 0) {
+        const answer = parseInt(captchaInput.val());
+        const correctAnswer = formId.includes('reg') ? 13 : 13;
+        if (answer !== correctAnswer) {
+            isValid = false;
+            captchaInput.css('border-color', '#E74C3C');
+        }
+    }
+
+    return isValid;
+}
+
+function isValidEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+function showMessage(elementSelector, message, type) {
+    const element = $(elementSelector);
+    element.text(message);
+    element.css('color', type === 'error' ? '#E74C3C' : '#27AE60');
+    element.show();
+}
+
+function showRegistrationSuccess() {
+    const successDiv = $('#registration-success');
+    const name = $('#reg-full-name').val();
+    const sport = $('#reg-sport').val();
+    
+    let detailsHTML = `
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Sport:</strong> ${sport.charAt(0).toUpperCase() + sport.slice(1)}</p>
+    `;
+    
+    $('#registration-details-display').html(detailsHTML);
+    successDiv.show();
+    $('html, body').animate({ scrollTop: successDiv.offset().top - 100 }, 'slow');
+}
+
+function showBookingSuccess() {
+    const successDiv = $('#booking-success');
+    const name = $('#book-full-name').val();
+    const sport = $('#book-sport').val();
+    const date = $('#book-date').val();
+    const time = $('#book-time').val();
+    
+    let detailsHTML = `
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Sport:</strong> ${sport.charAt(0).toUpperCase() + sport.slice(1)}</p>
+        <p><strong>Date:</strong> ${date}</p>
+        <p><strong>Time:</strong> ${time}</p>
+    `;
+    
+    $('#booking-details-display').html(detailsHTML);
+    successDiv.show();
+    $('html, body').animate({ scrollTop: successDiv.offset().top - 100 }, 'slow');
+}
+
+function showContactSuccess() {
+    $('#contact-success').show();
+    $('html, body').animate({ scrollTop: $('#contact-success').offset().top - 100 }, 'slow');
+}
+
+// Event Filtering
+function initEventFilters() {
+    $('.filter-btn').click(function() {
+        const filterValue = $(this).attr('data-filter');
+
+        // Update active button
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+
+        // Filter events
+        if (filterValue === 'all') {
+            $('.event-card').show();
+        } else {
+            $('.event-card').hide();
+            $('.event-card[data-sport="' + filterValue + '"]').show();
+        }
+    });
+}
+
+// Learn More Toggle for Sports
+function initLearnMore() {
+    $('.learn-more-btn').click(function(e) {
+        e.preventDefault();
+        const sport = $(this).attr('data-sport');
+        const descriptionId = sport + '-description';
+        const description = $('#' + descriptionId);
+        const isExpanded = $(this).attr('aria-expanded') === 'true';
+
+        if (description.is(':visible')) {
+            description.slideUp();
+            $(this).attr('aria-expanded', 'false');
+            $(this).text('Learn More ▼');
+        } else {
+            description.slideDown();
+            $(this).attr('aria-expanded', 'true');
+            $(this).text('Learn Less ▲');
+        }
+    });
+}
+
+// Q&A Form Handler
+function initQAForm() {
+    $('#qa-form').on('submit', function(e) {
+        e.preventDefault();
+
+        const name = $('#qa-name').val().trim();
+        const question = $('#qa-question').val().trim();
+
+        if (name && question) {
+            const questionHTML = `
+                <div class="question-item">
+                    <strong>${name} asked:</strong>
+                    <p>${question}</p>
+                </div>
+            `;
+
+            $('#questions-list').append(questionHTML);
+            this.reset();
+        }
+    });
+}
+
+// Newsletter Form Handler
+function initNewsletterForm() {
+    $('#newsletter-email').on('input', function() {
+        const email = $(this).val().trim();
+        const isValid = isValidEmail(email);
+        
+        if (isValid) {
+            $(this).css('border-color', '#27AE60');
+        } else if (email.length > 0) {
+            $(this).css('border-color', '#E74C3C');
+        }
+    });
+}
+
+// Smooth Scroll for Anchor Links
+$(document).on('click', 'a[href^="#"]', function(e) {
+    const href = $(this).attr('href');
+    if ($(href).length) {
+        e.preventDefault();
+        $('html, body').animate({
+            scrollTop: $(href).offset().top - 80
+        }, 500);
+    }
+});
+
+// Button Calendar (placeholder functionality)
+$(document).on('click', '.calendar-btn', function() {
+    alert('Add to Calendar functionality would be integrated with a calendar service.');
+});
+
+// Responsive Navigation on Window Resize
+$(window).resize(function() {
+    if ($(window).width() > 768) {
+        $('#nav-links').removeClass('open');
+        $('#hamburger').attr('aria-expanded', 'false');
+    }
+});
